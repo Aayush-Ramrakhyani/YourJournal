@@ -1,0 +1,25 @@
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/.idea/
+mobile/*.iml
+**/*.g.dart.lock
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+
+# Python / backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+backend/.pytest_cache/
+backend/*.db
+backend/*.sqlite3
+backend/private_uploads/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
