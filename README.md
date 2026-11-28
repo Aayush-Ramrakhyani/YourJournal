@@ -145,3 +145,17 @@ and private signed-URL attachments.
   cleartext traffic.
 - Move rate-limit + refresh-token storage to Redis when running multiple instances.
 - Run DB migrations as a one-off job; never auto-migrate from multiple replicas.
+
+---
+
+## License
+
+MIT License — see LICENSE file.
+
+> **Note:** This project was built for practice and learning purposes.
+> If you'd like to use it, adapt it, or collaborate, feel free to reach out:
+> **aayushr7777@gmail.com**
+
+
+---
+
