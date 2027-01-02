@@ -6,7 +6,7 @@ from fastapi import Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.security import decode_token
-from app.db.session import get_db
+from app.db.session import get_db, set_rls_user
 from app.models.user import User
 from app.repositories.user_repo import UserRepository
 
@@ -31,6 +31,7 @@ def get_current_user(
     user = UserRepository(db).get(payload.get("sub", ""))
     if not user or not user.is_active:
         raise _UNAUTH
+    set_rls_user(db, user.id)
     return user
 
 

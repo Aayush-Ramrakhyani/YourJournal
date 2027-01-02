@@ -1,6 +1,11 @@
 """Security-focused tests: IDOR prevention, access control, account deletion, injection."""
 from __future__ import annotations
 
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+from app.core.deps import get_current_user
+from app.db.session import _apply_rls_on_begin, set_rls_user
 from tests.conftest import auth_headers, make_entry
 
 
@@ -70,3 +75,49 @@ def test_security_headers_present(client):
     assert r.headers.get("X-Content-Type-Options") == "nosniff"
     assert r.headers.get("X-Frame-Options") == "DENY"
     assert "Content-Security-Policy" in r.headers
+
+
+def test_get_current_user_binds_rls_user_on_session(client, db_engine):
+    from sqlalchemy.orm import sessionmaker
+
+    headers, _ = auth_headers(client, email="rls@example.com")
+    SessionCls = sessionmaker(bind=db_engine, autoflush=False, autocommit=False)
+    with SessionCls() as db:
+        user = get_current_user(authorization=headers["Authorization"], db=db)
+        assert db.info.get("rls_user_id") == user.id
+
+
+def test_rls_helper_executes_set_config_for_postgresql_dialect():
+    pg_session = MagicMock()
+    pg_session.info = {}
+    pg_session.in_transaction.return_value = True
+    pg_session.get_bind.return_value = SimpleNamespace(
+        dialect=SimpleNamespace(name="postgresql")
+    )
+
+    set_rls_user(pg_session, "user-123")
+    assert pg_session.info["rls_user_id"] == "user-123"
+    pg_session.execute.assert_called_once()
+    stmt, params = pg_session.execute.call_args.args
+    assert "set_config('app.current_user_id', :uid, true)" in str(stmt)
+    assert params == {"uid": "user-123"}
+
+    # Subsequent transaction on the same session (e.g. post-commit refresh) re-applies RLS.
+    pg_conn = MagicMock()
+    pg_conn.dialect = SimpleNamespace(name="postgresql")
+    _apply_rls_on_begin(pg_session, None, pg_conn)
+    pg_conn.execute.assert_called_once()
+    c_stmt, c_params = pg_conn.execute.call_args.args
+    assert "set_config('app.current_user_id', :uid, true)" in str(c_stmt)
+    assert c_params == {"uid": "user-123"}
+
+    # Unbound session or SQLite connection executes nothing.
+    sqlite_conn = MagicMock()
+    sqlite_conn.dialect = SimpleNamespace(name="sqlite")
+    _apply_rls_on_begin(pg_session, None, sqlite_conn)
+    sqlite_conn.execute.assert_not_called()
+
+    pg_session.info.pop("rls_user_id")
+    pg_conn.execute.reset_mock()
+    _apply_rls_on_begin(pg_session, None, pg_conn)
+    pg_conn.execute.assert_not_called()
