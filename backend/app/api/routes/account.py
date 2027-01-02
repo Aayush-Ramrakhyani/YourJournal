@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.orm import Session
 
 from app.core.deps import get_current_user
+from app.core.uploads import purge_user_uploads
 from app.db.session import get_db
 from app.models.user import User
 from app.repositories.journal_repo import JournalRepository
@@ -42,9 +43,11 @@ def delete_account(
     db: Session = Depends(get_db),
 ):
     """Permanently delete the caller's account and all data (cascade)."""
+    user_id = user.id
     audit.record(
-        db, action="account.delete", actor_user_id=user.id,
+        db, action="account.delete", actor_user_id=user_id,
         ip=request.client.host if request.client else "",
     )
     UserRepository(db).delete(user)
     db.commit()
+    purge_user_uploads(user_id)

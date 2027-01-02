@@ -52,12 +52,27 @@ def test_sql_injection_in_search_is_harmless(client):
     assert r.json()["meta"]["total"] == 0
 
 
-def test_account_deletion_removes_data(client):
+def test_account_deletion_removes_data(client, tmp_path, monkeypatch):
+    import io
+    from pathlib import Path
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "UPLOAD_DIR", str(tmp_path))
     headers, _ = auth_headers(client)
     client.post("/api/v1/journals", json=make_entry(), headers=headers)
+    png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+    up = client.post(
+        "/api/v1/attachments",
+        files={"file": ("pic.png", io.BytesIO(png), "image/png")},
+        headers=headers,
+    )
+    assert up.status_code == 201
+    assert any(Path(tmp_path).rglob("*.png"))
+
     assert client.delete("/api/v1/account", headers=headers).status_code == 204
-    # Token's user no longer exists -> unauthorized.
+    # Token's user no longer exists -> unauthorized, and private files are purged.
     assert client.get("/api/v1/auth/me", headers=headers).status_code == 401
+    assert not any(Path(tmp_path).rglob("*"))
 
 
 def test_export_returns_only_own_data(client):
