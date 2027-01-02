@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/providers.dart';
-import '../domain/journal_entry.dart';
-import '../domain/mood.dart';
+import '../../core/providers.dart';
+import 'journal_entry.dart';
+import 'mood.dart';
 
 /// Reactive stream of all entries (source of truth = local encrypted DB).
 final entriesStreamProvider = StreamProvider<List<JournalEntry>>(

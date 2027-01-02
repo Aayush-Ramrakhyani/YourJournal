@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yourjournal/core/theme/app_theme.dart';
-import 'package:yourjournal/features/journal/application/journal_providers.dart';
-import 'package:yourjournal/features/journal/presentation/home_page.dart';
+import 'package:yourjournal/features/journal/home_page.dart';
+import 'package:yourjournal/features/journal/journal_providers.dart';
 
 import '../helpers/fake_journal_store.dart';
 

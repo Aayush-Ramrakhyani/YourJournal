@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/utils/app_date_utils.dart';
-import '../../../core/widgets/states.dart';
-import '../../journal/application/journal_providers.dart';
-import '../../journal/presentation/editor_page.dart';
-import '../../journal/presentation/widgets/journal_card.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/app_date_utils.dart';
+import '../../core/widgets/states.dart';
+import '../journal/editor_page.dart';
+import '../journal/journal_providers.dart';
+import '../journal/widgets/journal_card.dart';
 
 /// Calendar browsing: days containing entries are marked; selecting a day lists its
 /// entries and offers a quick "add for this day" shortcut.

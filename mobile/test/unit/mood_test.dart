@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yourjournal/features/journal/domain/mood.dart';
+import 'package:yourjournal/features/journal/mood.dart';
 
 void main() {
   group('Mood', () {

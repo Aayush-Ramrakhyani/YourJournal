@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../application/auth_providers.dart';
+import '../../core/theme/app_spacing.dart';
+import 'auth_providers.dart';
 
 /// Combined sign-in / create-account screen for the optional cloud session.
 class LoginPage extends ConsumerStatefulWidget {

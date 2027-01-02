@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
 
-import '../../../core/config/env.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/confirm_dialog.dart';
-import '../../auth/application/auth_providers.dart';
-import '../../sync/application/sync_providers.dart';
-import '../application/settings_providers.dart';
+import '../../core/config/env.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/confirm_dialog.dart';
+import '../auth/auth_providers.dart';
+import '../sync/sync_providers.dart';
+import 'settings_providers.dart';
 
 /// Settings: appearance, privacy (app lock), and the optional cloud account.
 class SettingsPage extends ConsumerWidget {

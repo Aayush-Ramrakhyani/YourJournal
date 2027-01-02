@@ -1,4 +1,4 @@
-import '../../journal/data/local/app_database.dart';
+import '../journal/app_database.dart';
 
 /// Key/value settings persisted inside the encrypted DB.
 class SettingsRepository {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yourjournal/core/theme/app_theme.dart';
-import 'package:yourjournal/features/journal/presentation/widgets/journal_card.dart';
+import 'package:yourjournal/features/journal/widgets/journal_card.dart';
 
 import '../helpers/fake_journal_store.dart';
 

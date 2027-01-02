@@ -1,5 +1,5 @@
-import '../../../core/network/dio_client.dart';
-import '../../../core/storage/secure_store.dart';
+import '../../core/network/dio_client.dart';
+import '../../core/storage/secure_store.dart';
 
 /// Authenticated user (minimal view returned by the backend).
 class AuthUser {

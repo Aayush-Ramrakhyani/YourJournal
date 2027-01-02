@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/login_page.dart';
-import '../../features/calendar/presentation/calendar_page.dart';
-import '../../features/journal/domain/journal_entry.dart';
-import '../../features/journal/presentation/editor_page.dart';
-import '../../features/journal/presentation/home_page.dart';
-import '../../features/journal/presentation/view_entry_page.dart';
-import '../../features/settings/presentation/settings_page.dart';
-import '../../features/stats/presentation/stats_page.dart';
+import '../../features/auth/login_page.dart';
+import '../../features/calendar/calendar_page.dart';
+import '../../features/journal/editor_page.dart';
+import '../../features/journal/home_page.dart';
+import '../../features/journal/journal_entry.dart';
+import '../../features/journal/view_entry_page.dart';
+import '../../features/settings/settings_page.dart';
+import '../../features/stats/stats_page.dart';
 
 /// Shared fade+slide transition so navigation feels smooth and consistent.
 CustomTransitionPage<void> _page(Widget child, {Object? key}) {

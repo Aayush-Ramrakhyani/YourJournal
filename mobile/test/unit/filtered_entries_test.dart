@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yourjournal/features/journal/application/journal_providers.dart';
-import 'package:yourjournal/features/journal/domain/mood.dart';
+import 'package:yourjournal/features/journal/journal_providers.dart';
+import 'package:yourjournal/features/journal/mood.dart';
 
 import '../helpers/fake_journal_store.dart';
 

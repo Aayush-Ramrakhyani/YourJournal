@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:yourjournal/features/journal/domain/journal_entry.dart';
-import 'package:yourjournal/features/journal/domain/journal_store.dart';
-import 'package:yourjournal/features/journal/domain/mood.dart';
+import 'package:yourjournal/features/journal/journal_entry.dart';
+import 'package:yourjournal/features/journal/journal_store.dart';
+import 'package:yourjournal/features/journal/mood.dart';
 
 /// In-memory [JournalStore] for tests — no native sqlite required.
 class FakeJournalStore implements JournalStore {

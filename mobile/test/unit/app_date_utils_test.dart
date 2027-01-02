@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yourjournal/core/utils/app_date_utils.dart';
-import 'package:yourjournal/features/journal/domain/journal_entry.dart';
-import 'package:yourjournal/features/journal/domain/mood.dart';
+import 'package:yourjournal/features/journal/journal_entry.dart';
+import 'package:yourjournal/features/journal/mood.dart';
 
 void main() {
   group('AppDateUtils', () {

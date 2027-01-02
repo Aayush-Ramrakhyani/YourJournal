@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/constants/app_constants.dart';
 import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
-import '../features/settings/application/settings_providers.dart';
+import '../features/settings/settings_providers.dart';
 import 'app_lock_gate.dart';
 
 /// Root application widget. Theme mode is reactive (settings provider) and the whole

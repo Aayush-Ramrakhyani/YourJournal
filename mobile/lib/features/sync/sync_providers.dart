@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_constants.dart';
-import '../../../core/network/api_exception.dart';
-import '../../../core/providers.dart';
-import '../../settings/application/settings_providers.dart';
-import '../data/sync_service.dart';
+import '../../core/constants/app_constants.dart';
+import '../../core/network/api_exception.dart';
+import '../../core/providers.dart';
+import '../settings/settings_providers.dart';
+import 'sync_service.dart';
 
 final syncServiceProvider = Provider<SyncService>(
   (ref) => SyncService(

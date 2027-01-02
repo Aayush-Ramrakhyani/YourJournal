@@ -4,11 +4,11 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_constants.dart';
-import '../../../core/providers.dart';
-import '../domain/journal_entry.dart';
-import '../domain/journal_store.dart';
-import '../domain/mood.dart';
+import '../../core/constants/app_constants.dart';
+import '../../core/providers.dart';
+import 'journal_entry.dart';
+import 'journal_store.dart';
+import 'mood.dart';
 
 /// Editor state for creating or editing a single entry, with debounced autosave.
 @immutable

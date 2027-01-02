@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/mood_glyph.dart';
-import '../../domain/mood.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/mood_glyph.dart';
+import '../mood.dart';
 
 /// Bottom sheet to choose a mood. Returns the selected [Mood].
 Future<Mood?> showMoodPicker(BuildContext context, Mood current) {

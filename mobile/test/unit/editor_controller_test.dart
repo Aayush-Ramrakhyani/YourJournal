@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yourjournal/core/constants/app_constants.dart';
-import 'package:yourjournal/features/journal/application/editor_controller.dart';
-import 'package:yourjournal/features/journal/domain/mood.dart';
+import 'package:yourjournal/features/journal/editor_controller.dart';
+import 'package:yourjournal/features/journal/mood.dart';
 
 import '../helpers/fake_journal_store.dart';
 

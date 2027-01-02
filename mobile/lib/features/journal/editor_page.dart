@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/utils/app_date_utils.dart';
-import '../../../core/widgets/mood_glyph.dart';
-import '../application/editor_controller.dart';
-import '../domain/journal_entry.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/app_date_utils.dart';
+import '../../core/widgets/mood_glyph.dart';
+import 'editor_controller.dart';
+import 'journal_entry.dart';
 import 'widgets/mood_picker_sheet.dart';
 
 /// Arguments for the editor route: either an [existing] entry to edit, or a

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/providers.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/utils/app_date_utils.dart';
-import '../../../core/widgets/confirm_dialog.dart';
-import '../../../core/widgets/mood_glyph.dart';
-import '../application/journal_providers.dart';
-import '../domain/journal_entry.dart';
+import '../../core/providers.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/app_date_utils.dart';
+import '../../core/widgets/confirm_dialog.dart';
+import '../../core/widgets/mood_glyph.dart';
+import 'journal_entry.dart';
+import 'journal_providers.dart';
 
 /// Read-only entry view with a Hero-animated mood glyph and edit/delete/favorite
 /// actions. It reads the entry live from the stream so edits reflect immediately.

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/states.dart';
-import '../application/journal_providers.dart';
-import '../domain/journal_entry.dart';
-import '../domain/mood.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/states.dart';
+import 'journal_entry.dart';
+import 'journal_providers.dart';
+import 'mood.dart';
 import 'widgets/journal_card.dart';
 
 /// Home: the entry list with inline search, mood/favorite filters, and a staggered

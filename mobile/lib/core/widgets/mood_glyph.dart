@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../features/journal/domain/mood.dart';
+import '../../features/journal/mood.dart';
 import '../theme/app_spacing.dart';
 
 /// A mood shown as its emoji inside a soft, color-tinted circle.

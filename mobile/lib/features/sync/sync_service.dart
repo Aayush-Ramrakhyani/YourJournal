@@ -1,7 +1,7 @@
-import '../../../core/network/dio_client.dart';
-import '../../journal/domain/journal_entry.dart';
-import '../../journal/domain/journal_store.dart';
-import '../../journal/domain/mood.dart';
+import '../../core/network/dio_client.dart';
+import '../journal/journal_entry.dart';
+import '../journal/journal_store.dart';
+import '../journal/mood.dart';
 
 /// Result of a sync run, surfaced to the UI.
 class SyncResult {

@@ -1,9 +1,9 @@
 import 'package:drift/drift.dart';
 
-import '../domain/journal_entry.dart';
-import '../domain/journal_store.dart';
-import '../domain/mood.dart';
-import 'local/app_database.dart';
+import 'app_database.dart';
+import 'journal_entry.dart';
+import 'journal_store.dart';
+import 'mood.dart';
 
 /// Offline-first repository: the local encrypted DB is the single source of truth.
 ///

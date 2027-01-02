@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/utils/app_date_utils.dart';
-import '../../../../core/widgets/mood_glyph.dart';
-import '../../domain/journal_entry.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/app_date_utils.dart';
+import '../../../core/widgets/mood_glyph.dart';
+import '../journal_entry.dart';
 
 /// A single entry preview card. The mood glyph is wrapped in a [Hero] so it flies
 /// smoothly into the detail screen.

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../core/theme/app_colors.dart';
 
 /// The six moods, preserved exactly from the original app (same stored `name` values,
 /// so any legacy data remains interpretable). Each mood carries its emoji, a label,

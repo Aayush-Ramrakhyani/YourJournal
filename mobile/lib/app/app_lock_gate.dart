@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
 
 import '../core/theme/app_spacing.dart';
-import '../features/settings/application/settings_providers.dart';
+import '../features/settings/settings_providers.dart';
 
 /// Wraps the app in a biometric/device-credential gate when app lock is enabled.
 /// Content stays hidden until the user authenticates.

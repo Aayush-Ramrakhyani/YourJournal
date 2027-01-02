@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../features/journal/data/journal_repository.dart';
-import '../features/journal/data/local/app_database.dart';
-import '../features/journal/domain/journal_store.dart';
+import '../features/journal/app_database.dart';
+import '../features/journal/journal_repository.dart';
+import '../features/journal/journal_store.dart';
 import 'network/dio_client.dart';
 import 'storage/secure_store.dart';
 

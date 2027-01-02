@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/providers.dart';
 import '../core/storage/secure_store.dart';
-import '../features/journal/data/local/app_database.dart';
+import '../features/journal/app_database.dart';
 import 'app.dart';
 
 /// Async startup: unlock/open the encrypted database (keyed from the OS keystore)

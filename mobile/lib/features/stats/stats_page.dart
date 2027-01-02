@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/utils/app_date_utils.dart';
-import '../../../core/widgets/states.dart';
-import '../../journal/application/journal_providers.dart';
-import '../../journal/domain/journal_entry.dart';
-import '../../journal/domain/mood.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/app_date_utils.dart';
+import '../../core/widgets/states.dart';
+import '../journal/journal_entry.dart';
+import '../journal/journal_providers.dart';
+import '../journal/mood.dart';
 
 /// Insights: total entries, a current writing streak, this-week activity, and a mood
 /// breakdown. Richer than the original "Stats" screen but computed entirely locally.
