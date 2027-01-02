@@ -7,6 +7,9 @@ from enum import Enum
 from pydantic import BaseModel, ConfigDict, Field
 
 
+_MAX_INT64 = (1 << 63) - 1
+
+
 class Mood(str, Enum):
     neutral = "neutral"
     happy = "happy"
@@ -20,8 +23,8 @@ class JournalBase(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     content: str = Field(default="", max_length=50_000)
     mood: Mood = Mood.neutral
-    entry_date_ms: int = Field(ge=0)
-    day_bucket_ms: int = Field(ge=0)
+    entry_date_ms: int = Field(ge=0, le=_MAX_INT64)
+    day_bucket_ms: int = Field(ge=0, le=_MAX_INT64)
     is_favorite: bool = False
 
 
@@ -34,8 +37,8 @@ class JournalUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
     content: str | None = Field(default=None, max_length=50_000)
     mood: Mood | None = None
-    entry_date_ms: int | None = Field(default=None, ge=0)
-    day_bucket_ms: int | None = Field(default=None, ge=0)
+    entry_date_ms: int | None = Field(default=None, ge=0, le=_MAX_INT64)
+    day_bucket_ms: int | None = Field(default=None, ge=0, le=_MAX_INT64)
     is_favorite: bool | None = None
 
 

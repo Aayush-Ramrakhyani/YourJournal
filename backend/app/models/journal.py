@@ -11,7 +11,7 @@ Sync-aware design:
 """
 from __future__ import annotations
 
-from sqlalchemy import Boolean, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import BigInteger, Boolean, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDMixin
@@ -30,8 +30,8 @@ class JournalEntry(UUIDMixin, TimestampMixin, Base):
     mood: Mapped[str] = mapped_column(String(20), nullable=False, default="neutral")
 
     # Epoch-millis (UTC) of the entry's calendar day — preserves original app semantics.
-    entry_date_ms: Mapped[int] = mapped_column(Integer, nullable=False)
-    day_bucket_ms: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
+    entry_date_ms: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    day_bucket_ms: Mapped[int] = mapped_column(BigInteger, nullable=False, index=True)
 
     is_favorite: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_deleted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)

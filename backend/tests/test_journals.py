@@ -1,6 +1,9 @@
 """Journal CRUD + validation tests."""
 from __future__ import annotations
 
+from sqlalchemy import BigInteger
+
+from app.models.journal import JournalEntry
 from tests.conftest import auth_headers, make_entry
 
 
@@ -68,3 +71,20 @@ def test_invalid_mood_rejected(client):
     bad = make_entry()
     bad["mood"] = "ecstatic"  # not in enum
     assert client.post("/api/v1/journals", json=bad, headers=headers).status_code == 422
+
+
+def test_timestamp_columns_use_bigint_and_validate_int64_bounds(client):
+    assert isinstance(JournalEntry.__table__.c.entry_date_ms.type, BigInteger)
+    assert isinstance(JournalEntry.__table__.c.day_bucket_ms.type, BigInteger)
+
+    headers, _ = auth_headers(client)
+    far_future = make_entry(client_id="client-bigint-0001")
+    far_future["entry_date_ms"] = 4_102_444_800_000  # 2100-01-01 UTC ms (> 32-bit int)
+    far_future["day_bucket_ms"] = 4_102_444_800_000
+    r = client.post("/api/v1/journals", json=far_future, headers=headers)
+    assert r.status_code == 201
+    assert r.json()["entry_date_ms"] == 4_102_444_800_000
+
+    overflow = make_entry(client_id="client-bigint-0002")
+    overflow["entry_date_ms"] = (1 << 63)
+    assert client.post("/api/v1/journals", json=overflow, headers=headers).status_code == 422
