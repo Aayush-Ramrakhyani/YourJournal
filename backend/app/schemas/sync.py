@@ -33,3 +33,4 @@ class SyncPullResponse(BaseModel):
     entries: list[JournalOut]
     server_time_ms: int
     has_more: bool
+    next_cursor: str | None = None

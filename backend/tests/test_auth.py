@@ -72,3 +72,14 @@ def test_tampered_access_token_rejected(client):
     headers, _ = auth_headers(client)
     bad = headers["Authorization"] + "tampered"
     assert client.get("/api/v1/auth/me", headers={"Authorization": bad}).status_code == 401
+
+
+def test_register_handles_concurrent_integrity_error(client, monkeypatch):
+    register(client, email="race@example.com")
+
+    from app.repositories.user_repo import UserRepository
+
+    monkeypatch.setattr(UserRepository, "get_by_email", lambda self, email: None)
+    r = register(client, email="race@example.com")
+    assert r.status_code == 409
+    assert r.json()["error"] == "email_exists"

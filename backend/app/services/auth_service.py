@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import jwt
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -30,13 +31,17 @@ class AuthService:
     def register(self, *, email: str, password: str, display_name: str, ip: str = "") -> User:
         if self.users.get_by_email(email):
             raise EmailAlreadyExists("An account with this email already exists.")
-        user = self.users.create(
-            email=email, password_hash=hash_password(password), display_name=display_name
-        )
-        audit.record(self.db, action="user.register", actor_user_id=user.id,
-                     target=user.email, ip=ip)
-        self.db.commit()
-        return user
+        try:
+            user = self.users.create(
+                email=email, password_hash=hash_password(password), display_name=display_name
+            )
+            audit.record(self.db, action="user.register", actor_user_id=user.id,
+                         target=user.email, ip=ip)
+            self.db.commit()
+            return user
+        except IntegrityError as exc:
+            self.db.rollback()
+            raise EmailAlreadyExists("An account with this email already exists.") from exc
 
     def _issue_pair(self, user: User) -> TokenPair:
         access = create_access_token(user.id)

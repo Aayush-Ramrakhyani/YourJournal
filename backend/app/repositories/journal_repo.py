@@ -7,6 +7,8 @@ in addition to PostgreSQL RLS in production).
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -69,16 +71,26 @@ class JournalRepository:
         return items, total
 
     def changed_since(
-        self, user_id: str, since_ms: int, *, limit: int
+        self,
+        user_id: str,
+        since_ms: int,
+        *,
+        limit: int,
+        after: tuple[datetime, str] | None = None,
     ) -> list[JournalEntry]:
-        """Rows (incl. tombstones) updated at/after `since_ms`, for delta pull."""
-        from datetime import datetime, timezone
-
+        """Rows (incl. tombstones) updated at/after `since_ms`, deterministically ordered."""
         since_dt = datetime.fromtimestamp(since_ms / 1000, tz=timezone.utc)
+        conds = [JournalEntry.user_id == user_id, JournalEntry.updated_at >= since_dt]
+        if after is not None:
+            cursor_dt, cursor_id = after
+            conds.append(
+                (JournalEntry.updated_at > cursor_dt)
+                | ((JournalEntry.updated_at == cursor_dt) & (JournalEntry.id > cursor_id))
+            )
         stmt = (
             select(JournalEntry)
-            .where(JournalEntry.user_id == user_id, JournalEntry.updated_at >= since_dt)
-            .order_by(JournalEntry.updated_at.asc())
+            .where(*conds)
+            .order_by(JournalEntry.updated_at.asc(), JournalEntry.id.asc())
             .limit(limit)
         )
         return list(self.db.execute(stmt).scalars().all())

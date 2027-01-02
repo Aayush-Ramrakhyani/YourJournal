@@ -88,3 +88,24 @@ def test_timestamp_columns_use_bigint_and_validate_int64_bounds(client):
     overflow = make_entry(client_id="client-bigint-0002")
     overflow["entry_date_ms"] = (1 << 63)
     assert client.post("/api/v1/journals", json=overflow, headers=headers).status_code == 422
+
+
+def test_create_resolves_concurrent_integrity_error_idempotently(client, monkeypatch):
+    headers, _ = auth_headers(client)
+    first = client.post("/api/v1/journals", json=make_entry(), headers=headers).json()
+
+    from app.repositories.journal_repo import JournalRepository
+
+    orig_get = JournalRepository.get_by_client_id
+    calls = {"n": 0}
+
+    def racy_get(self, user_id: str, client_id: str):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return None
+        return orig_get(self, user_id, client_id)
+
+    monkeypatch.setattr(JournalRepository, "get_by_client_id", racy_get)
+    second = client.post("/api/v1/journals", json=make_entry(), headers=headers)
+    assert second.status_code == 201
+    assert second.json()["id"] == first["id"]

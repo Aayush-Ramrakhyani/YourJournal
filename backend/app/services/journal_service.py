@@ -1,6 +1,7 @@
 """Journal CRUD business logic. Ownership enforced on every operation."""
 from __future__ import annotations
 
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.journal import JournalEntry
@@ -35,9 +36,22 @@ class JournalService:
             day_bucket_ms=data.day_bucket_ms,
             is_favorite=data.is_favorite,
         )
-        self.repo.add(entry)
-        self.db.commit()
-        return entry
+        try:
+            self.repo.add(entry)
+            self.db.commit()
+            return entry
+        except IntegrityError:
+            self.db.rollback()
+            concurrent = self.repo.get_by_client_id(user_id, data.client_id)
+            if concurrent is None:
+                raise
+            if not concurrent.is_deleted:
+                return concurrent
+            self._apply(concurrent, data.model_dump())
+            concurrent.is_deleted = False
+            concurrent.rev += 1
+            self.db.commit()
+            return concurrent
 
     def get(self, user_id: str, entry_id: str) -> JournalEntry:
         entry = self.repo.get_owned(user_id, entry_id)

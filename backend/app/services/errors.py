@@ -34,3 +34,8 @@ class NotFound(DomainError):
 class Forbidden(DomainError):
     status_code = 403
     code = "forbidden"
+
+
+class InvalidCursor(DomainError):
+    status_code = 400
+    code = "invalid_cursor"

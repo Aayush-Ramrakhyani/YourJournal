@@ -24,8 +24,9 @@ def push(
 
 @router.get("/pull", response_model=SyncPullResponse)
 def pull(
-    since_ms: int = Query(default=0, ge=0),
+    since_ms: int = Query(default=0, ge=0, le=32_503_680_000_000),
+    cursor: str | None = Query(default=None, max_length=256),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return SyncService(db).pull(user.id, since_ms)
+    return SyncService(db).pull(user.id, since_ms, cursor=cursor)
